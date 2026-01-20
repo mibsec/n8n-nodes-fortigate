@@ -1,0 +1,5 @@
+.vscode/
+.claude/
+node_modules/
+.fortigate-firewall/
+.env
