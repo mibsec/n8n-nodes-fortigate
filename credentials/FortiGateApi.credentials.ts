@@ -8,6 +8,7 @@ import type {
 export class FortiGateApi implements ICredentialType {
 	name = 'fortiGateApi';
 	displayName = 'FortiGate API';
+	icon = 'file:fortigate.svg' as const;
 	documentationUrl = 'https://docs.fortinet.com/document/fortigate/7.0.0/administration-guide/940602/using-apis';
 	properties: INodeProperties[] = [
 		{
@@ -45,7 +46,7 @@ export class FortiGateApi implements ICredentialType {
 		},
 		{
 			displayName: 'Ignore SSL Issues',
-			name: 'allowUnauthorizedCerts',
+			name: 'skipSslValidation',
 			type: 'boolean',
 			default: true,
 			description: 'Whether to ignore SSL certificate validation errors',
@@ -65,7 +66,7 @@ export class FortiGateApi implements ICredentialType {
 		request: {
 			baseURL: '={{$credentials.hostname.replace(/\\/$/, "")}}:{{$credentials.port}}',
 			url: '/api/v2/cmdb/system/status',
-			skipSslCertificateValidation: '={{$credentials.allowUnauthorizedCerts}}',
+			skipSslCertificateValidation: '={{$credentials.skipSslValidation}}',
 		},
 	};
 }

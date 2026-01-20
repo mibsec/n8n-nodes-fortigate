@@ -5,6 +5,7 @@ class FortiGateApi {
     constructor() {
         this.name = 'fortiGateApi';
         this.displayName = 'FortiGate API';
+        this.icon = 'file:fortigate.svg';
         this.documentationUrl = 'https://docs.fortinet.com/document/fortigate/7.0.0/administration-guide/940602/using-apis';
         this.properties = [
             {
@@ -42,7 +43,7 @@ class FortiGateApi {
             },
             {
                 displayName: 'Ignore SSL Issues',
-                name: 'allowUnauthorizedCerts',
+                name: 'skipSslValidation',
                 type: 'boolean',
                 default: true,
                 description: 'Whether to ignore SSL certificate validation errors',
@@ -60,7 +61,7 @@ class FortiGateApi {
             request: {
                 baseURL: '={{$credentials.hostname.replace(/\\/$/, "")}}:{{$credentials.port}}',
                 url: '/api/v2/cmdb/system/status',
-                skipSslCertificateValidation: '={{$credentials.allowUnauthorizedCerts}}',
+                skipSslCertificateValidation: '={{$credentials.skipSslValidation}}',
             },
         };
     }

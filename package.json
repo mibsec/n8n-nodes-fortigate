@@ -1,7 +1,7 @@
 {
 	"name": "@mibsec/n8n-nodes-fortigate",
 	"version": "0.1.0",
-	"description": "",
+	"description": "n8n community node for FortiGate firewall automation via REST API",
 	"license": "MIT",
 	"homepage": "",
 	"keywords": [

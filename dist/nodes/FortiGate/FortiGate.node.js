@@ -415,8 +415,8 @@ class FortiGate {
                     type: 'options',
                     displayOptions: { show: { resource: ['policy'], operation: ['create', 'update'] } },
                     options: [
-                        { name: 'Accept', value: 'accept' },
-                        { name: 'Deny', value: 'deny' },
+                        { name: 'Accept', value: 'accept', action: 'Accept traffic' },
+                        { name: 'Deny', value: 'deny', action: 'Deny traffic' },
                     ],
                     default: 'accept',
                 },
@@ -447,17 +447,17 @@ class FortiGate {
                     default: {},
                     displayOptions: { show: { resource: ['policy'], operation: ['update'] } },
                     options: [
+                        { displayName: 'Add Destination Address', name: 'addDstaddr', type: 'string', default: '' },
+                        { displayName: 'Add Source Address', name: 'addSrcaddr', type: 'string', default: '' },
+                        { displayName: 'Comment', name: 'comments', type: 'string', default: '' },
                         { displayName: 'Name', name: 'name', type: 'string', default: '' },
+                        { displayName: 'Remove Destination Address', name: 'removeDstaddr', type: 'string', default: '' },
+                        { displayName: 'Remove Source Address', name: 'removeSrcaddr', type: 'string', default: '' },
                         {
                             displayName: 'Status', name: 'status', type: 'options',
                             options: [{ name: 'Enable', value: 'enable' }, { name: 'Disable', value: 'disable' }],
                             default: 'enable',
                         },
-                        { displayName: 'Add Source Address', name: 'addSrcaddr', type: 'string', default: '' },
-                        { displayName: 'Remove Source Address', name: 'removeSrcaddr', type: 'string', default: '' },
-                        { displayName: 'Add Destination Address', name: 'addDstaddr', type: 'string', default: '' },
-                        { displayName: 'Remove Destination Address', name: 'removeDstaddr', type: 'string', default: '' },
-                        { displayName: 'Comment', name: 'comments', type: 'string', default: '' },
                     ],
                 },
                 {
@@ -526,7 +526,7 @@ class FortiGate {
         const port = credentials.port;
         const baseUrl = `${hostname}:${port}`;
         const defaultVdom = credentials.vdom || 'root';
-        const skipSsl = credentials.allowUnauthorizedCerts;
+        const skipSsl = credentials.skipSslValidation;
         const makeRequest = async (method, url, body, qs) => {
             const options = {
                 method,

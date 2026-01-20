@@ -2,6 +2,7 @@ import type { IAuthenticateGeneric, ICredentialTestRequest, ICredentialType, INo
 export declare class FortiGateApi implements ICredentialType {
     name: string;
     displayName: string;
+    icon: "file:fortigate.svg";
     documentationUrl: string;
     properties: INodeProperties[];
     authenticate: IAuthenticateGeneric;

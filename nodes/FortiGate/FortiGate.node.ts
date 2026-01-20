@@ -465,8 +465,8 @@ export class FortiGate implements INodeType {
 				type: 'options',
 				displayOptions: { show: { resource: ['policy'], operation: ['create', 'update'] } },
 				options: [
-					{ name: 'Accept', value: 'accept' },
-					{ name: 'Deny', value: 'deny' },
+					{ name: 'Accept', value: 'accept', action: 'Accept traffic' },
+					{ name: 'Deny', value: 'deny', action: 'Deny traffic' },
 				],
 				default: 'accept',
 			},
@@ -500,17 +500,17 @@ export class FortiGate implements INodeType {
 				default: {},
 				displayOptions: { show: { resource: ['policy'], operation: ['update'] } },
 				options: [
+					{ displayName: 'Add Destination Address', name: 'addDstaddr', type: 'string', default: '' },
+					{ displayName: 'Add Source Address', name: 'addSrcaddr', type: 'string', default: '' },
+					{ displayName: 'Comment', name: 'comments', type: 'string', default: '' },
 					{ displayName: 'Name', name: 'name', type: 'string', default: '' },
+					{ displayName: 'Remove Destination Address', name: 'removeDstaddr', type: 'string', default: '' },
+					{ displayName: 'Remove Source Address', name: 'removeSrcaddr', type: 'string', default: '' },
 					{
 						displayName: 'Status', name: 'status', type: 'options',
 						options: [{ name: 'Enable', value: 'enable' }, { name: 'Disable', value: 'disable' }],
 						default: 'enable',
 					},
-					{ displayName: 'Add Source Address', name: 'addSrcaddr', type: 'string', default: '' },
-					{ displayName: 'Remove Source Address', name: 'removeSrcaddr', type: 'string', default: '' },
-					{ displayName: 'Add Destination Address', name: 'addDstaddr', type: 'string', default: '' },
-					{ displayName: 'Remove Destination Address', name: 'removeDstaddr', type: 'string', default: '' },
-					{ displayName: 'Comment', name: 'comments', type: 'string', default: '' },
 				],
 			},
 
@@ -587,7 +587,7 @@ export class FortiGate implements INodeType {
 		const port = credentials.port as number;
 		const baseUrl = `${hostname}:${port}`;
 		const defaultVdom = (credentials.vdom as string) || 'root';
-		const skipSsl = credentials.allowUnauthorizedCerts as boolean;
+		const skipSsl = credentials.skipSslValidation as boolean;
 
 		const makeRequest = async (
 			method: IHttpRequestMethods,
