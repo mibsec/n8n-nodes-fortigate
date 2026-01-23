@@ -34,7 +34,6 @@
 			"dist/credentials/FortiGateApi.credentials.js"
 		],
 		"nodes": [
-			"dist/nodes/Example/Example.node.js",
 			"dist/nodes/FortiGate/FortiGate.node.js"
 		]
 	},
